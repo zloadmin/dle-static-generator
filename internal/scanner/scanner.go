@@ -41,7 +41,7 @@ func (s *Scanner) Scan() error {
 			allow_main,
 			related_json,
 			fixed
-		FROM dle_post
+		FROM dle_post FORCE INDEX (idx_fixed_date)
 		ORDER BY fixed DESC, date DESC
 	`
 
