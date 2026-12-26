@@ -2,14 +2,29 @@ package mysql
 
 import (
 	"database/sql"
+	"dle-static-generator/config"
 	"fmt"
-	"os"
 
 	_ "github.com/go-sql-driver/mysql"
 )
 
-func Connect() (*sql.DB, error) {
-	dsn := os.Getenv("MYSQL_DSN")
+func Connect(config *config.SiteConfig) (*sql.DB, error) {
+	//dsn := os.Getenv("MYSQL_DSN")
+
+	host := config.Database.Host
+	port := config.Database.Port
+	name := config.Database.Name
+	username := config.Database.Username
+	password := config.Database.Password
+
+	dsn := fmt.Sprintf(
+		"%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local",
+		username,
+		password,
+		host,
+		port,
+		name,
+	)
 
 	if dsn == "" {
 		return nil, fmt.Errorf("MYSQL_DSN environment variable not set")
